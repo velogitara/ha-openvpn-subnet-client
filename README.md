@@ -1,10 +1,19 @@
+<p align="center">
+  <img src="openvpn_subnet_client/icon.png" width="128" alt="OpenVPN Subnet Client">
+</p>
+
 # OpenVPN Subnet Client for Home Assistant OS
+
+**English 🇬🇧 · [Русская версия / Russian 🇷🇺](README.ru.md)**
+
+[![GitHub Actions](https://github.com/velogitara/ha-openvpn-subnet-client/actions/workflows/check.yml/badge.svg)](https://github.com/velogitara/ha-openvpn-subnet-client/actions/workflows/check.yml)
+[![License MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 **0.1.1 — tested experimental preview.** A small OpenVPN client for remote LAN access from Home Assistant OS and, optionally, an existing Tailscale subnet router.
 
 Rather than route all Internet traffic through a VPN, this app installs only explicitly configured private IPv4 destinations. It uses a host-network TUN interface so other host-network services can use the same routing table. It does not install or configure Tailscale.
 
-[Русская инструкция](README.ru.md) · [Configuration and troubleshooting](openvpn_subnet_client/DOCS.md)
+[Configuration and troubleshooting](openvpn_subnet_client/DOCS.md) · [Acceptance tests](TESTING.md)
 
 ## Status
 
@@ -15,6 +24,20 @@ Rather than route all Internet traffic through a VPN, this app installs only exp
 - No default gateway, DNS, public ingress, firewall or global IP-forwarding changes by this app.
 - Start on boot is off by default. No credentials included.
 - Does not support TAP, external certificate files, password-only authentication, outgoing compression, IPv6 subnet routing or full-tunnel operation. Optional inbound legacy LZO compatibility is off by default and carries residual compression security risks.
+
+## Installation via GitHub
+
+[![Add repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fvelogitara%2Fha-openvpn-subnet-client)
+
+Or open the Home Assistant app/add-on store, choose Repositories from the menu, and add:
+
+```text
+https://github.com/velogitara/ha-openvpn-subnet-client
+```
+
+Select OpenVPN Subnet Client and install it. The app builds locally. After installation, put the trusted certificate-based profile in the installed app's own configuration folder under the Samba `addon_configs` (or `app_configs`) share. Find the directory ending in `_openvpn_subnet_client`; the prefix depends on installation source. Follow the configuration steps below.
+
+If migrating from a locally installed app, back up its private profile and options first. Do not start both instances simultaneously. Verify the new instance before removing the old one.
 
 ## Local installation
 
@@ -44,11 +67,11 @@ docker build -t ha-openvpn-subnet-client:dev openvpn_subnet_client
 docker run --rm --entrypoint openvpn ha-openvpn-subnet-client:dev --version
 ```
 
-The 21 unit tests check Python profile/route validation and generated compatibility options; they do not validate real OpenVPN negotiation or HAOS networking. The included CI is configured to build an amd64 image on GitHub Actions after pushing the repository; it has not run yet. Live testing on a Raspberry Pi passed. Broader compatibility and an amd64 live test are still pending.
+The 21 unit tests check Python profile/route validation and generated compatibility options; they do not validate real OpenVPN negotiation or HAOS networking. The initial [GitHub Actions run](https://github.com/velogitara/ha-openvpn-subnet-client/actions/runs/50467210680) completed successfully, covering these unit tests, an amd64 image build and an OpenVPN version check. Live testing on a Raspberry Pi passed. Broader compatibility and an amd64 live test are still pending.
 
-## Installing from a repository
+## Support and roadmap
 
-Once the source repository is published, add its GitHub URL through the Home Assistant app store's repository menu, then install OpenVPN Subnet Client. This version builds locally; no registry image is needed. The local installation procedure above also remains supported.
+Planned improvements include tunnel monitoring, Home Assistant status sensors, VPN-dependent Tailscale route withdrawal, and support for multiple profiles.
 
 Report issues with redacted logs, configuration option names and the router model; never post private keys, complete OpenVPN profiles, credentials or public-facing VPN endpoints.
 

@@ -35,7 +35,7 @@ Live acceptance results below were reported by the maintainer after performing t
 python -m unittest discover -s tests -v
 ```
 
-21 passing unit tests cover parser and route validation, not the real OpenVPN data plane. GitHub Actions is configured to run these unit tests and build an amd64 image. CI has not yet run as of this source package.
+21 passing unit tests cover parser and route validation, not the real OpenVPN data plane. GitHub Actions is configured to run these unit tests and build an amd64 image. The first [GitHub Actions run](https://github.com/velogitara/ha-openvpn-subnet-client/actions/runs/50467210680) completed successfully; this includes the configured amd64 image build and OpenVPN version check. An amd64 live tunnel test remains outstanding.
 
 ## Outstanding testing and limitations
 
