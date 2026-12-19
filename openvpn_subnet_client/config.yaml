@@ -1,0 +1,31 @@
+name: OpenVPN Subnet Client
+version: "0.1.1"
+slug: openvpn_subnet_client
+description: Connect selected remote IPv4 subnets to Home Assistant OS over OpenVPN.
+arch:
+  - aarch64
+  - amd64
+stage: experimental
+startup: services
+boot: manual
+init: true
+timeout: 30
+host_network: true
+privileged:
+  - NET_ADMIN
+devices:
+  - /dev/net/tun
+map:
+  - type: addon_config
+    read_only: true
+options:
+  profile_file: client.ovpn
+  routes: []
+  allow_legacy_aes_cbc: false
+  allow_legacy_lzo_receive: false
+schema:
+  profile_file: str
+  routes:
+    - str
+  allow_legacy_aes_cbc: bool
+  allow_legacy_lzo_receive: bool

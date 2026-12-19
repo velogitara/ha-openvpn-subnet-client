@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.ovpn
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.conf
+*.zip
+.env
